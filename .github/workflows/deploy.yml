@@ -31,6 +31,21 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Add SPA 404 fallback
+        run: cp dist/index.html dist/404.html
+      - name: Verify Pages output
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, statSync } from 'node:fs'
+
+          const html = readFileSync('dist/index.html', 'utf8')
+          if (statSync('dist/logo.png').size === 0) {
+            throw new Error('dist/logo.png is missing or empty')
+          }
+          if (!/src="\/assets\/[^\"]+\.js"/.test(html)) {
+            throw new Error('dist/index.html does not reference a compiled JavaScript asset')
+          }
+          NODE
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
