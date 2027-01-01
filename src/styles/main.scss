@@ -1,15 +1,16 @@
 @import "bootstrap/scss/functions";
 
-$blue: #2886ff;
 $yellow: #ffce29;
+$blue: #2886ff;
 $orange: #ff9629;
 $grey: #546780;
 $olive: #807654;
+
 $primary: $yellow;
 $secondary: $blue;
 $warning: $orange;
 $min-contrast-ratio: 3;
-$link-color: shade-color($blue, 20%);
+$link-color: shade-color($grey, 20%);
 $link-hover-color: shade-color($link-color, 15%);
 
 @import "bootstrap/scss/variables";

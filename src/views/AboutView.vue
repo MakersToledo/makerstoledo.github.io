@@ -57,15 +57,16 @@
           <div v-for="(value, index) in values" :key="value.title" class="col-12 col-md-6 col-lg-4">
             <article class="card h-100 border-0 shadow-sm">
               <div class="card-body p-4">
-                <span
-                  class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold mb-3"
-                  :class="`text-bg-${valueColors[index % valueColors.length]}`"
-                  style="width: 3rem; height: 3rem"
-                  aria-hidden="true"
-                >
-                  {{ index + 1 }}
-                </span>
-                <h3 class="card-title h5">{{ value.title }}</h3>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <span
+                    class="rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 fw-bold text-bg-primary"
+                    style="width: 3rem; height: 3rem"
+                    aria-hidden="true"
+                  >
+                    {{ index + 1 }}
+                  </span>
+                  <h3 class="card-title h5 mb-0">{{ value.title }}</h3>
+                </div>
                 <p class="card-text mb-0">{{ value.description }}</p>
               </div>
             </article>
@@ -102,8 +103,6 @@ const vision = {
     'Aspiramos a conectar personas, colectivos y organizaciones para desarrollar proyectos que aprovechen el potencial de la cultura maker y la tecnología para mejorar nuestro entorno.',
   ],
 }
-
-const valueColors = ['primary', 'warning', 'accent', 'secondary', 'olive']
 
 const values = [
   {
