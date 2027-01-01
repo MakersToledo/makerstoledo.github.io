@@ -35,6 +35,18 @@
                 Quiénes somos
               </RouterLink>
             </li>
+            <li class="nav-item">
+              <a
+                class="nav-link d-flex align-items-center gap-2"
+                :href="instagramUrl"
+                aria-label="Síguenos en Instagram: @makers.toledo (se abre en una pestaña nueva)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon />
+                <span class="d-lg-none">Instagram</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -44,4 +56,6 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import InstagramIcon from './InstagramIcon.vue'
+import { instagramUrl } from '../social.js'
 </script>

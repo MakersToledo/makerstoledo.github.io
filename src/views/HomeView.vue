@@ -115,6 +115,17 @@
                 Estamos preparando nuevos talleres y actividades. Si tienes una idea o quieres
                 colaborar, nos encantará conocerte.
               </p>
+              <a
+                class="btn btn-outline-primary mt-auto align-self-center"
+                :href="instagramUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="d-inline-flex align-items-center gap-2">
+                  <InstagramIcon />
+                  Síguenos en Instagram
+                </span>
+              </a>
             </div>
           </article>
         </div>
@@ -125,6 +136,8 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import InstagramIcon from '../components/InstagramIcon.vue'
+import { instagramUrl } from '../social.js'
 
 const baseUrl = import.meta.env.BASE_URL
 const projects = ref([])
