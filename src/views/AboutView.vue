@@ -75,15 +75,29 @@
       </div>
     </section>
 
-    <section class="container py-5 text-center" aria-label="Descubre nuestros proyectos">
-      <RouterLink :to="{ name: 'home' }" class="btn btn-primary btn-lg">
-        Conoce nuestros proyectos
-      </RouterLink>
+    <section class="container py-5 text-center" aria-label="Descubre nuestros proyectos y redes sociales">
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <RouterLink :to="{ name: 'home' }" class="btn btn-primary btn-lg">
+          Conoce nuestros proyectos
+        </RouterLink>
+        <a
+          class="btn btn-outline-secondary btn-lg d-inline-flex align-items-center gap-2"
+          :href="instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <InstagramIcon />
+          Síguenos en Instagram
+        </a>
+      </div>
     </section>
   </main>
 </template>
 
 <script setup>
+import InstagramIcon from '../components/InstagramIcon.vue'
+import { instagramUrl } from '../social.js'
+
 const baseUrl = import.meta.env.BASE_URL
 
 const mission = {

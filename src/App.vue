@@ -4,10 +4,12 @@
     <main class="flex-grow-1">
       <RouterView />
     </main>
+    <FooterBar />
   </div>
 </template>
 
 <script setup>
 import { RouterView } from 'vue-router'
+import FooterBar from './components/FooterBar.vue'
 import HeaderBar from './components/HeaderBar.vue'
 </script>
