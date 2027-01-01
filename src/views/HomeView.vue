@@ -1,7 +1,7 @@
 <template>
   <section class="position-relative overflow-hidden">
     <img
-      :src="`${baseUrl}header.png`"
+      :src="`${baseUrl}header.webp`"
       alt=""
       aria-hidden="true"
       class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
@@ -14,13 +14,14 @@
     <div class="position-relative container py-5 text-center">
       <div class="row justify-content-center">
         <div class="col-10 col-md-6 col-lg-5">
-          <h1 class="mb-4">
-            <img
-              :src="`${baseUrl}logo_horizontal.png`"
-              alt="MAKERS Toledo"
-              class="img-fluid"
-            />
-          </h1>
+          <img
+            :src="`${baseUrl}logo_horizontal.png`"
+            alt=""
+            aria-hidden="true"
+            width="928"
+            height="495"
+            class="img-fluid mb-3"
+          />
         </div>
       </div>
       <RouterLink :to="{ name: 'about' }" class="btn btn-primary btn-lg">
@@ -33,16 +34,7 @@
     <section aria-labelledby="projects-heading">
       <h2 id="projects-heading" class="h3 mb-4">Nuestros proyectos</h2>
 
-      <div v-if="loading" class="d-flex align-items-center gap-2" role="status">
-        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-        <span>Cargando proyectos…</span>
-      </div>
-
-      <div v-else-if="error" class="alert alert-danger" role="alert">
-        No se han podido cargar los proyectos. Inténtalo de nuevo más tarde.
-      </div>
-
-      <p v-else-if="projects.length === 0" class="text-body-secondary">
+      <p v-if="projects.length === 0" class="text-body-secondary">
         Aún no hay proyectos publicados.
       </p>
 
@@ -50,7 +42,15 @@
         <div v-for="project in sortedProjects" :key="project.id" class="col-12 col-md-6 col-lg-4">
           <article class="card h-100">
             <div v-if="project.image" class="ratio ratio-4x3 card-img-top overflow-hidden">
-              <img :src="project.image" :alt="project.name" class="object-fit-cover" />
+              <img
+                :src="project.image"
+                :alt="project.name"
+                :width="project.imageWidth"
+                :height="project.imageHeight"
+                loading="lazy"
+                decoding="async"
+                class="object-fit-cover"
+              />
             </div>
             <div class="card-body d-flex flex-column">
               <h3 class="card-title h5">{{ project.name }}</h3>
@@ -135,17 +135,25 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, reactive } from 'vue'
 import InstagramIcon from '../components/InstagramIcon.vue'
+import projectData from '../data/projects.json'
+import { useSeo } from '../seo.js'
 import { instagramUrl } from '../social.js'
 
+useSeo({
+  title: 'MAKERS Toledo · Asociación maker sin ánimo de lucro en Toledo',
+  description:
+    'Asociación sin ánimo de lucro de Toledo que fomenta la cultura maker, la creatividad y la experimentación con talleres y proyectos colaborativos abiertos a todos.',
+})
+
 const baseUrl = import.meta.env.BASE_URL
-const projects = ref([])
-const loading = ref(true)
-const error = ref(false)
+const projects = Array.isArray(projectData.projects)
+  ? projectData.projects.filter((project) => project && typeof project.description === 'string')
+  : []
 const expandedProjects = reactive(new Set())
 const sortedProjects = computed(() =>
-  [...projects.value].sort((first, second) => {
+  [...projects].sort((first, second) => {
     const firstDate = parseProjectDate(first.date)?.getTime()
     const secondDate = parseProjectDate(second.date)?.getTime()
 
@@ -188,21 +196,4 @@ function formatProjectDate(value) {
   return date ? new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(date) : ''
 }
 
-onMounted(async () => {
-  try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data.json`)
-    if (!response.ok) {
-      throw new Error('No se pudo cargar data.json')
-    }
-
-    const data = await response.json()
-    projects.value = Array.isArray(data.projects)
-      ? data.projects.filter((project) => project && typeof project.description === 'string')
-      : []
-  } catch {
-    error.value = true
-  } finally {
-    loading.value = false
-  }
-})
 </script>
