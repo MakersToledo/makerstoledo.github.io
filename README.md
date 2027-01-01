@@ -25,6 +25,8 @@ npm run preview
 
 La compilación de producción se genera en `dist/`.
 
+Los proyectos de la página de inicio se cargan desde `public/data.json`. Cada elemento de `projects` incluye `id`, `name` y `description`; `image`, `link` y `date` son opcionales. La fecha usa el formato `YYYY-MM-DD`.
+
 ## Publicar en GitHub Pages
 
 El workflow de GitHub Actions en `.github/workflows/deploy.yml` compila el sitio y publica `dist/` al actualizar las ramas `main` o `feature/init`. También puedes iniciarlo manualmente desde **Actions → Deploy to GitHub Pages → Run workflow**, seleccionando una de esas ramas.
