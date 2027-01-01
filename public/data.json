@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "id": "6223ba52-8249-4382-9202-a9ffd7249964",
+      "name": "Taller de pintura de miniaturas en el Festival Culturalcázares",
+      "description": "Taller de iniciación a la pintura de miniaturas que organizamos en la Geek Zone del Festival Culturalcázares. En una sesión práctica y en grupo reducido, cada participante pintó su propia figura mientras aprendía los fundamentos de esta afición: preparación e imprimación de la pieza, capa base, sombras, luces y pequeños detalles.\n\nLa actividad estaba pensada para personas sin experiencia previa, con independencia del uso que quisieran dar a sus figuras: juegos de rol, wargames o decoración. Con ella quisimos acercar el trabajo manual y la creatividad a nuevos públicos y compartir trucos y conocimientos en un ambiente cercano.",
+      "image": "/images/projects/Taller_Miniaturas.jpg",
+      "date": "2026-10-24"
+    },
+    {
+      "id": "b22230eb-8bda-412e-8109-505179d52551",
+      "name": "Taller de cianotipias en la Semana de la Ciencia de la AV El Tajo",
+      "description": "Taller práctico de cianotipia que realizamos dentro de la Semana de la Ciencia organizada por la Asociación de Vecinos El Tajo. La cianotipia es una técnica fotográfica del siglo XIX que no necesita cámara: un papel tratado con sales de hierro reacciona a la luz ultravioleta y, tras lavarlo con agua, aparece una imagen en el característico azul de Prusia.\n\nCada participante compuso su propia imagen colocando hojas, plantas y otros objetos sobre el papel sensibilizado, la expuso al sol y la reveló con agua. Con esta actividad quisimos mostrar de forma sencilla y manipulativa la química y la física que hay detrás de la fotografía, uniendo ciencia, arte y experimentación.",
+      "image": "/images/projects/Taller_Cianotipias.png",
+      "date": "2026-11-18"
+    }
+  ]
+}
