@@ -94,6 +94,30 @@
             </div>
           </article>
         </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article
+            class="card h-100 border-2 border-primary bg-body-tertiary text-center"
+            style="border-style: dashed"
+          >
+            <div class="ratio ratio-4x3 card-img-top" aria-hidden="true">
+              <div class="d-flex align-items-center justify-content-center">
+                <span
+                  class="rounded-circle d-inline-flex align-items-center justify-content-center fs-1 fw-bold text-bg-primary"
+                  style="width: 5rem; height: 5rem"
+                >
+                  +
+                </span>
+              </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h5">¡Muchos más proyectos por venir!</h3>
+              <p class="card-text">
+                Estamos preparando nuevos talleres y actividades. Si tienes una idea o quieres
+                colaborar, nos encantará conocerte.
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </div>
