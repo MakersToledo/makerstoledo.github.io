@@ -3,6 +3,12 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   plugins: [vue()],
+  ssgOptions: {
+    entry: 'src/main.js',
+    dirStyle: 'flat',
+    script: 'async',
+    formatting: 'minify',
+  },
   css: {
     preprocessorOptions: {
       scss: {

@@ -1,7 +1,12 @@
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
-import router from './router'
+import { routes, scrollBehavior } from './router'
 import './styles/main.scss'
-import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
-createApp(App).use(router).mount('#app')
+export const createApp = ViteSSG(
+  App,
+  { routes, base: import.meta.env.BASE_URL, scrollBehavior },
+  ({ isClient }) => {
+    if (isClient) import('bootstrap/js/dist/collapse')
+  },
+)

@@ -1,8 +1,8 @@
 <template>
-  <main>
+  <div>
     <section class="position-relative overflow-hidden mb-5" aria-labelledby="about-title">
       <img
-        :src="`${baseUrl}header.png`"
+        :src="`${baseUrl}header.webp`"
         alt=""
         aria-hidden="true"
         class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
@@ -91,12 +91,20 @@
         </a>
       </div>
     </section>
-  </main>
+  </div>
 </template>
 
 <script setup>
 import InstagramIcon from '../components/InstagramIcon.vue'
+import { useSeo } from '../seo.js'
 import { instagramUrl } from '../social.js'
+
+useSeo({
+  title: 'Quiénes somos · MAKERS Toledo',
+  description:
+    'Conoce la misión, visión y valores de MAKERS Toledo: cultura maker, conocimiento abierto, colaboración, sostenibilidad e inclusión al servicio de la comunidad.',
+  path: '/quienes-somos',
+})
 
 const baseUrl = import.meta.env.BASE_URL
 
